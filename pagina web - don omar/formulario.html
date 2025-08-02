@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprar Entradas</title>
+    <link rel="stylesheet" href="reglasGenerales.css">
+    <link rel="stylesheet" href="formulario.css">
+</head>
+<body>
+    <header>
+        <h1 class="texto-oculto">Compra de entradas</h1>
+
+        <label class="burger" for="burger">
+          <input type="checkbox" id="burger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+        
+        <nav class="menu-cuerda" aria-label="Navegación principal">
+            <ul>
+                <li><a href="index.html" class="cuerda uno">Principal</a></li>
+                <li><a href="discografia.html" class="cuerda dos">Discografía</a></li>
+                <li><a href="formulario.html" class="cuerda tres">Entradas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<main>
+    <picture>
+        <source media="(min-width: 1920px)" srcset="img-form/poster-form.webp">
+        <img src="img-form/poster-form-mini.webp" alt="Poster de venta de entradas">
+    </picture>
+
+    <form class="form-register" method="post" action="gracias.html">
+        <h3>¡Crea tu cuenta!</h3>
+        <input class="controls" type="text" name="nombres" id="nombres" placeholder="Ingrese su Nombre" required>
+        <input class="controls" type="text" name="apellidos" id="apellidos" placeholder="Ingrese su Apellido" required>
+        <input class="controls" type="email" name="correo" id="correo" placeholder="Ingrese su Correo" required>
+        <input class="controls" type="password" name="contrasena" id="contrasena" placeholder="Ingrese su Contraseña" required>
+        <details class="noti-dropdown">
+        <summary>
+            <span>Notificaciones y alertas</span>
+        </summary>
+
+        <fieldset>
+        <label>
+        <input type="checkbox" name="noti[]" value="todas" checked>
+        Todas
+        </label>
+
+        <label>
+        <input type="checkbox" name="noti[]" value="albumes">
+        Albumes
+        </label>
+
+        <label>
+        <input type="checkbox" name="noti[]" value="eventos">
+        Eventos
+        </label>
+
+        <label>
+        <input type="checkbox" name="noti[]" value="ofertas">
+        Ofertas
+        </label>
+
+        <label>
+        <input type="checkbox" name="noti[]" value="ninguna">
+        Ninguna
+        </label>
+        </fieldset>
+        </details>
+
+        <input class="botons" type="submit" value="Registrar">
+        <p><a href="#">Ya tengo Cuenta</a></p>
+    </form>
+</main>
+<script>
+document.querySelector('.form-register').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  sessionStorage.setItem('nombre', f.nombres.value);
+  sessionStorage.setItem('correo', f.correo.value);
+  location.href = 'gracias.html';
+});
+</script>
+</body>
+</html>
